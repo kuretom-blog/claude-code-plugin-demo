@@ -1,0 +1,25 @@
+{
+  "name": "plugin-demo",
+  "version": "1.1.0",
+  "description": "Skills・Hooks・Agentsの3機能をデモするプラグイン",
+  "author": {
+    "name": "kuretom"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "agents": ["./agents/code-reviewer.md"],
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/log-edit.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
